@@ -21,7 +21,7 @@ through Twilio.
 
 ## Strategy pattern
 
-All code is in `sms_app/strategies.py`.
+All code is in `sms_app/strategies.py`.  
 
 | Role | Class |
 |------|-------|
