@@ -1,0 +1,13 @@
+.env
+.git
+.gitignore
+**/__pycache__
+**/*.pyc
+*.sqlite3
+staticfiles/
+venv/
+.venv/
+.vscode/
+.idea/
+README.md
+*.zip

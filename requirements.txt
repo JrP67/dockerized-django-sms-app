@@ -1,0 +1,6 @@
+django>=5.2,<6.0
+gunicorn>=23.0
+psycopg2-binary>=2.9
+twilio>=9.0
+whitenoise>=6.7
+requests>=2.31

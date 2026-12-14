@@ -1,0 +1,19 @@
+{% extends "sms_app/base.html" %}
+{% block title %}Delete message{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div class="eyebrow">Delete message</div>
+  <h1>Delete this message?</h1>
+  <p class="lead">This removes the record of the message to <code>{{ log.recipient }}</code> from the history. It can't be undone.</p>
+</div>
+
+<section class="card">
+  <pre class="detail-body">{{ log.body }}</pre>
+  <form method="post" class="form-actions detail-actions">
+    {% csrf_token %}
+    <button type="submit" class="btn-primary">Yes, delete</button>
+    <a href="{% url 'message_detail' log.pk %}" class="secondary btn-link">Cancel</a>
+  </form>
+</section>
+{% endblock %}

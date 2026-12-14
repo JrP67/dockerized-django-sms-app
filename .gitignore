@@ -1,0 +1,21 @@
+# Secrets
+.env
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Django
+staticfiles/
+db.sqlite3
+*.sqlite3
+
+# Archives and documents
+*.zip
+*.pdf
+
+# Editors
+.vscode/
+.idea/

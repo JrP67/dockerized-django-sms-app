@@ -1,0 +1,33 @@
+{% extends "sms_app/base.html" %}
+{% block title %}Message #{{ log.pk }}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div class="eyebrow">Message details</div>
+  <h1>Message to {{ log.recipient }}</h1>
+</div>
+
+<section class="card">
+  <dl class="detail-list">
+    <dt>Recipient</dt><dd><code>{{ log.recipient }}</code></dd>
+    <dt>Status</dt><dd><span class="badge status-{{ log.status }}"><span class="status-dot" aria-hidden="true"></span>{{ log.status }}</span></dd>
+    <dt>Backend used</dt><dd><code>{{ log.backend_used }}</code></dd>
+    {% if log.provider_sid %}<dt>Provider ID</dt><dd><code>{{ log.provider_sid }}</code></dd>{% endif %}
+    {% if log.error_message %}<dt>Error</dt><dd class="row-error">{{ log.error_message }}</dd>{% endif %}
+    <dt>Created</dt><dd>{{ log.created_at|date:"M j, Y · g:i:s a" }}</dd>
+    <dt>Last updated</dt><dd>{{ log.updated_at|date:"M j, Y · g:i:s a" }}</dd>
+    <dt>Message</dt><dd><pre class="detail-body">{{ log.body }}</pre></dd>
+  </dl>
+
+  <div class="form-actions detail-actions">
+    {% if log.can_refresh %}
+      <form method="post" action="{% url 'refresh_status' log.pk %}">
+        {% csrf_token %}
+        <button type="submit" class="secondary">Check status</button>
+      </form>
+    {% endif %}
+    <a href="{% url 'message_delete' log.pk %}" class="secondary btn-link">Delete</a>
+    <a href="{% url 'history' %}" class="btn-primary btn-link">Back to history</a>
+  </div>
+</section>
+{% endblock %}
