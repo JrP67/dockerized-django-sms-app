@@ -48,8 +48,8 @@ keeps running, and the attempt is saved with status `failed`.
 ## Quick start
 
 ```bash
-git clone <your-repo-url>
-cd <repo-folder>
+git clone https://github.com/JrP67/dockerized-django-sms-app.git
+cd dockerized-django-sms-app
 cp .env.example .env          # Windows PowerShell: Copy-Item .env.example .env
 docker compose up --build -d
 ```
