@@ -420,6 +420,7 @@ button.secondary:disabled { opacity: 0.6; cursor: wait; }
 /* Realistic Smartphone Live Preview */
 .preview-shell { position: sticky; top: 5.25rem; }
 .preview-header-label {
+  justify-content: center;
   display: flex;
   align-items: center;
   gap: 0.55rem;
@@ -430,9 +431,16 @@ button.secondary:disabled { opacity: 0.6; cursor: wait; }
 }
 
 .phone-frame {
+  /* Real phone proportions (about 9:19) instead of stretching to the column width. */
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 9 / 19;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
   background: var(--surface);
   border: 6px solid #1e293b;
-  border-radius: 36px;
+  border-radius: 40px;
   padding: 0.65rem 0.85rem 0.95rem;
   box-shadow: var(--shadow-lg);
 }
@@ -484,7 +492,9 @@ button.secondary:disabled { opacity: 0.6; cursor: wait; }
   padding: 0.9rem;
   background: var(--surface-subtle);
   border-radius: 18px;
-  min-height: 14.5rem;
+  flex: 1;
+  min-height: 0;          /* let it shrink inside the fixed-height phone */
+  overflow-y: auto;       /* long messages scroll inside the screen */
   display: flex;
   flex-direction: column;
 }

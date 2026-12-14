@@ -243,8 +243,9 @@
       }
     });
 
-    form.addEventListener("submit", function () {
-      if (submitBtn.dataset.submitted === "true") return false;
+    form.addEventListener("submit", function (e) {
+      // Block a second submit (double-click, repeated Ctrl+Enter): it would send the SMS twice.
+      if (submitBtn.dataset.submitted === "true") { e.preventDefault(); return; }
       submitBtn.dataset.submitted = "true";
       submitBtn.classList.add("is-loading");
       submitBtn.querySelector(".btn-label").textContent = "Sending via {{ sms_backend|escapejs }}...";
