@@ -175,7 +175,7 @@
     }
 
     function analyzeSegments(text) {
-      var isUnicode = /[^ -]/.test(text);
+      var isUnicode = /[^\x00-\x7F]/.test(text);
       var singleLimit = isUnicode ? 70 : 160;
       var multiLimit = isUnicode ? 67 : 153;
       var count = 0;

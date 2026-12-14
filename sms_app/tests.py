@@ -176,6 +176,7 @@ class HistoryTests(TestCase):
 
 
 class StrategySelectionTests(SimpleTestCase):
+    @override_settings(SMS_BACKEND="console")
     def test_default_is_console(self):
         self.assertIsInstance(get_sms_sender(), ConsoleSMSSender)
 
@@ -194,6 +195,8 @@ class StrategySelectionTests(SimpleTestCase):
             get_sms_sender()
 
 
+# Force console so these tests never reach a real provider, whatever .env selects.
+@override_settings(SMS_BACKEND="console")
 class BackendEndToEndTests(TestCase):
     def test_console_backend_logs_and_saves_simulated(self):
         with self.assertLogs("sms_app.strategies", "INFO") as logs:
