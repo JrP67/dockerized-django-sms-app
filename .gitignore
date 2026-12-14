@@ -19,3 +19,6 @@ db.sqlite3
 # Editors
 .vscode/
 .idea/
+
+# Screenshots for the project report
+screenshots/
